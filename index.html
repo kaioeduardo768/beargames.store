@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -18,7 +18,8 @@
   <header class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow fixed w-full top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
       <h1 class="text-2xl font-extrabold">🎮 BearGames.
-        caso queira um jogo que não esteja aqui, me chame no WhatsApp: 
+
+        caso queira um jogo que nao esteja aqui, me chame no WhatsApp: 
         <a href="https://api.whatsapp.com/send?phone=5531989755038"
           class="underline hover:text-yellow-300 transition">+55 31 98975-5038</a>
       </h1>
@@ -51,7 +52,7 @@
   <!-- Rodapé -->
   <footer class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-6 text-center text-sm">
     © <span id="year"></span> BearGames — feito com ❤️ para gamers.
-    caso queira um jogo que não esteja aqui, me chame no WhatsApp: 
+    caso queira um jogo que nao esteja aqui, me chame no WhatsApp: 
     <a href="https://api.whatsapp.com/send?phone=5531989755038"
       class="underline hover:text-yellow-300 transition">+55 31 98975-5038</a>
   </footer>
@@ -68,8 +69,8 @@
 
         <!-- Mensagem de atenção -->
         <p class="text-sm text-red-600 font-semibold mb-4">
-          ⚠️ ATENÇÃO: só podem comprar um jogo por vez! Caso seja selecionado mais de um, 
-          só será cobrado e entregue o primeiro jogo.
+          ATENÇÃO: só podem comprar um jogo por vez! Caso seja selecionado mais de um jogo, 
+          só será cobrado o preço de um, ou seja, só será entregue um jogo!
         </p>
 
         <div id="cart-items" class="space-y-4 max-h-[40vh] overflow-y-auto pr-2 flex-1"></div>
@@ -87,13 +88,11 @@
           <div class="flex justify-between text-sm text-gray-600">
             <span>Subtotal</span><span id="subtotal">R$ 0,00</span>
           </div>
-
           <!-- Botão de PIX -->
           <button onclick="payPIX()"
             class="w-full mt-3 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg shadow hover:scale-105 transition">
-            💸 Copiar Chave PIX
+            Pagar com PIX
           </button>
-
           <button onclick="clearCart()"
             class="w-full mt-2 py-2 border rounded-lg hover:bg-gray-100 transition">Esvaziar</button>
         </div>
@@ -102,22 +101,9 @@
   </div>
 
   <script>
-    // ================================
-    // 🕹️ ONDE COLOCAR SEUS PRODUTOS
-    // ================================
-    // Abaixo está o espaço para adicionar os jogos manualmente:
-    // Basta copiar este modelo e trocar as informações:
-    //
-    // {
-    //   id: "gta5",
-    //   title: "GTA V Premium Edition",
-    //   description: "Explore Los Santos e viva aventuras épicas com GTA Online incluído.",
-    //   price: 49.90,
-    //   cover: "URL da imagem do jogo"
-    // },
-    //
-    // Adicione quantos quiser dentro do array `products`.
-
+    // ==============================
+    // 🕹️ ADICIONE SEUS JOGOS AQUI
+    // ==============================
     const products = [
      { id: 'p1', title: 'Cuphead', price: 23.99, cover: 'https://cdn.cloudflare.steamstatic.com/steam/apps/268910/header.jpg', description: 'Plataforma de ação com visual retrô desenhado à mão.' },
       { id: 'p2', title: 'Elden Ring', price: 23.99, cover: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg', description: 'RPG de ação em mundo aberto da FromSoftware.' },
@@ -223,23 +209,15 @@
       }
     }
 
-    // 🔹 NOVA FUNÇÃO — COPIAR CHAVE PIX + MENSAGEM PERSONALIZADA
+    // 💳 Pagamento Nubank + redirecionamento WhatsApp
     function payPIX() {
-      const chavePix = "Kaio Eduardo - Banco inter\nChave PIX: 31989755038";
-      
-      navigator.clipboard.writeText(chavePix)
-        .then(() => {
-          alert("✅ Chave PIX copiada!\n\n" +
-                "💰 Dados para pagamento:\n" + chavePix +
-                "\n\n📱 Agora abra seu app bancário, cole a chave e envie o valor do jogo.\n" +
-                "Depois clique em OK para enviar o comprovante via WhatsApp. e tambem nao se esqueça de falar o nome do jogo que você comprou.");
-          
-          const whatsappLink = "https://api.whatsapp.com/send?phone=5531989755038&text=Olá!+Acabei+de+copiar+a+chave+PIX+e+fiz+o+pagamento.+Segue+o+comprovante:";
-          window.open(whatsappLink, "_blank");
-        })
-        .catch(() => {
-          alert("❌ Não foi possível copiar automaticamente.\nCopie manualmente:\n" + chavePix);
-        });
+      const pixLink = "https://nubank.com.br/cobrar/bvt8t/68ed7ac8-544d-4249-917e-404d169ac892";
+      const whatsappLink = "https://api.whatsapp.com/send?phone=5531989755038&text=Acabei+de+comprar+um+jogo!";
+
+      window.open(pixLink, "_blank");
+      setTimeout(() => {
+        window.location.href = whatsappLink;
+      }, 2000);
     }
 
     document.getElementById('year').innerText = new Date().getFullYear();
@@ -249,6 +227,7 @@
 
 </body>
 </html>
+
 
 
 
